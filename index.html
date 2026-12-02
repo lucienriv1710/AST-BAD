@@ -147,42 +147,10 @@
     <section class="news container">
       <div class="news-head">
         <h2 class="section-title">ACTUALITÉS <i class="line"></i></h2>
-        <a href="#" class="small-link">Voir toutes les actualités →</a>
+        <a href="actualites.html" class="small-link">Voir toutes les actualités →</a>
       </div>
-      <div class="news-grid">
-        <article class="card">
-          <img src="images/news1.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">VIE DU CLUB</span>
-            <h4>Rentrée 2026-2027 : les créneaux sont en ligne !</h4>
-            <time>28 août 2026</time>
-          </div>
-        </article>
-        <article class="card">
-          <img src="images/news2.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">COMPÉTITION</span>
-            <h4>Résultats du tournoi de Châteauneuf-en-Thymerais</h4>
-            <time>15 juin 2026</time>
-          </div>
-        </article>
-        <article class="card">
-          <img src="images/news3.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">VIE DU CLUB</span>
-            <h4>Retour sur notre soirée interne</h4>
-            <time>10 juin 2026</time>
-          </div>
-        </article>
-        <article class="card">
-          <img src="images/news4.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">TOURNOI</span>
-            <h4>Tournoi de double le 12 octobre 2026</h4>
-            <time>02 juin 2026</time>
-          </div>
-        </article>
-      </div>
+      <!-- Les cards sont générées automatiquement depuis actualites.js -->
+      <div class="news-grid" id="home-news"></div>
     </section>
 
     <!-- ===== APPEL À L'ACTION ===== -->
@@ -234,6 +202,34 @@
         <a href="#">Politique de confidentialité</a>
       </div>
     </footer>
+
+    <!-- ===== DONNÉES DES ACTUALITÉS ===== -->
+    <script src="actualites.js"></script>
+
+    <!-- ===== ACTUALITÉS DE L'ACCUEIL : les 4 plus récentes ===== -->
+    <script>
+      (function () {
+        var conteneur = document.getElementById("home-news");
+        if (!conteneur) return;
+
+        conteneur.innerHTML = actualitesTriees()
+          .slice(0, 4)
+          .map(function (a) {
+            return (
+              '<article class="card">' +
+                '<img src="' + a.image + '" alt="" />' +
+                '<div class="card-body">' +
+                  '<span class="tag">' + libelleCategorie(a.categorie) + "</span>" +
+                  "<h4>" + a.titre + "</h4>" +
+                  '<time datetime="' + a.date + '">' + formatDate(a.date) + "</time>" +
+                "</div>" +
+              "</article>"
+            );
+          })
+          .join("");
+      })();
+    </script>
+
     <script>
   document.addEventListener("DOMContentLoaded", () => {
     const now = new Date();

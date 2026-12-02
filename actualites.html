@@ -60,20 +60,8 @@
       </div>
     </section>
 
-    <!-- ===== À LA UNE ===== -->
-    <section class="featured container">
-      <article class="featured-card">
-        <img src="images/newrègles.jpeg" alt="" />
-        <div class="featured-body">
-          <span class="tag">VIE DU CLUB</span>
-          <h2>LES NOUVELLES RÈGLES</h2>
-          <time datetime="2026-08-28">01 septembre 2026</time>
-          <p>
-            Veuillez consulter les nouvelles règles pour la saison 2026-2027
-          </p>
-        </div>
-      </article>
-    </section>
+    <!-- ===== À LA UNE (générée depuis actualites.js) ===== -->
+    <section class="featured container" id="featured" hidden></section>
 
     <!-- ===== FILTRES + LISTE ===== -->
     <section class="news-page container">
@@ -96,90 +84,14 @@
         </button>
       </div>
 
-      <div class="news-grid news-grid-3" id="news-list">
-        <article class="card" data-category="competition">
-          <img src="images/telethon.jpeg" alt="" />
-          <div class="card-body">
-            <span class="tag">VIE DU CLUB</span>
-            <h4>Téléthon de Chateauneuf en Thymerais</h4>
-            <p class="card-text">
-              Retrouvez ci dessus l'affiche officiel du téléthon de Chateauneuf en thymerais.
-            </p>
-            <time datetime="2026-06-15">05 décembre 2026</time>
-          </div>
-        </article>
-        <article class="card" data-category="vie-du-club">
-          <img src="images/news3.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">VIE DU CLUB</span>
-            <h4>Retour sur notre soirée interne</h4>
-            <p class="card-text">
-              [À compléter] Une soirée conviviale, des matchs en doubles et
-              beaucoup de bonne humeur.
-            </p>
-            <time datetime="2026-06-10">10 juin 2026</time>
-          </div>
-        </article>
-        <article class="card" data-category="tournoi">
-          <img src="images/news4.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">TOURNOI</span>
-            <h4>Tournoi de double le 12 octobre 2026</h4>
-            <p class="card-text">
-              [À compléter] Inscriptions ouvertes, tableaux et informations
-              pratiques.
-            </p>
-            <time datetime="2026-06-02">02 juin 2026</time>
-          </div>
-        </article>
-        <article class="card" data-category="jeunes">
-          <img src="images/news5.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">TOURNOI</span>
-            <h4>L'école de badminton ouvre ses inscriptions</h4>
-            <p class="card-text">
-              [À compléter] Les enfants de 6 à 12 ans peuvent rejoindre les
-              séances du mercredi.
-            </p>
-            <time datetime="2026-05-20">20 mai 2026</time>
-          </div>
-        </article>
-        <article class="card" data-category="competition">
-          <img src="images/news6.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">COMPÉTITION</span>
-            <h4>Bilan de la saison d'interclubs</h4>
-            <p class="card-text">
-              [À compléter] Les résultats de nos équipes engagées dans le
-              championnat départemental.
-            </p>
-            <time datetime="2026-05-05">05 mai 2026</time>
-          </div>
-        </article>
-        <article class="card" data-category="vie-du-club">
-          <img src="images/news7.jpg" alt="" />
-          <div class="card-body">
-            <span class="tag">VIE DU CLUB</span>
-            <h4>Assemblée générale du club</h4>
-            <p class="card-text">
-              [À compléter] Compte rendu de l'assemblée et présentation du
-              nouveau bureau.
-            </p>
-            <time datetime="2026-04-18">18 avril 2026</time>
-          </div>
-        </article>
-      </div>
+      <!-- Les cards sont générées automatiquement depuis actualites.js -->
+      <div class="news-grid news-grid-3" id="news-list"></div>
 
       <p class="no-result" id="no-result" hidden>
         Aucune actualité dans cette catégorie pour le moment.
       </p>
 
-      <nav class="pagination" aria-label="Pagination des actualités">
-        <a href="#" class="page is-current" aria-current="page">1</a>
-        <a href="#" class="page">2</a>
-        <a href="#" class="page">3</a>
-        <a href="#" class="page page-next">Suivant →</a>
-      </nav>
+      <nav class="pagination" id="pagination" aria-label="Pagination des actualités"></nav>
     </section>
 
     <!-- ===== APPEL À L'ACTION ===== -->
@@ -232,32 +144,109 @@
       </div>
     </footer>
 
-    <!-- ===== FILTRE DES ACTUALITÉS ===== -->
+    <!-- ===== DONNÉES DES ACTUALITÉS ===== -->
+    <script src="actualites.js"></script>
+
+    <!-- ===== AFFICHAGE : À LA UNE + FILTRES + PAGINATION ===== -->
     <script>
       (function () {
-        var buttons = document.querySelectorAll(".filter");
-        var cards = document.querySelectorAll("#news-list .card");
-        var empty = document.getElementById("no-result");
+        var PAR_PAGE = 6; // nombre de cards par page
 
-        buttons.forEach(function (btn) {
+        var toutes = actualitesTriees();
+        var une = toutes.filter(function (a) { return a.une; })[0];
+        var liste = toutes.filter(function (a) { return a !== une; });
+
+        var elFeatured = document.getElementById("featured");
+        var elListe = document.getElementById("news-list");
+        var elVide = document.getElementById("no-result");
+        var elPagination = document.getElementById("pagination");
+        var boutons = document.querySelectorAll(".filter");
+
+        var filtre = "all";
+        var page = 1;
+
+        // ----- À la une -----
+        if (une) {
+          elFeatured.innerHTML =
+            '<article class="featured-card">' +
+              '<img src="' + une.image + '" alt="" />' +
+              '<div class="featured-body">' +
+                '<span class="tag">' + libelleCategorie(une.categorie) + "</span>" +
+                "<h2>" + une.titre + "</h2>" +
+                '<time datetime="' + une.date + '">' + formatDate(une.date) + "</time>" +
+                "<p>" + une.resume + "</p>" +
+              "</div>" +
+            "</article>";
+          elFeatured.hidden = false;
+        }
+
+        // ----- Liste + pagination -----
+        function afficher() {
+          var filtrees = liste.filter(function (a) {
+            return filtre === "all" || a.categorie === filtre;
+          });
+
+          var nbPages = Math.max(1, Math.ceil(filtrees.length / PAR_PAGE));
+          if (page > nbPages) page = nbPages;
+
+          var debut = (page - 1) * PAR_PAGE;
+          var visibles = filtrees.slice(debut, debut + PAR_PAGE);
+
+          elListe.innerHTML = visibles
+            .map(function (a) {
+              return (
+                '<article class="card" data-category="' + a.categorie + '">' +
+                  '<img src="' + a.image + '" alt="" />' +
+                  '<div class="card-body">' +
+                    '<span class="tag">' + libelleCategorie(a.categorie) + "</span>" +
+                    "<h4>" + a.titre + "</h4>" +
+                    '<p class="card-text">' + a.resume + "</p>" +
+                    '<time datetime="' + a.date + '">' + formatDate(a.date) + "</time>" +
+                  "</div>" +
+                "</article>"
+              );
+            })
+            .join("");
+
+          elVide.hidden = filtrees.length !== 0;
+
+          // Pagination (masquée s'il n'y a qu'une page)
+          var html = "";
+          if (nbPages > 1) {
+            for (var i = 1; i <= nbPages; i++) {
+              html +=
+                '<a href="#" class="page' + (i === page ? " is-current" : "") +
+                '" data-page="' + i + '"' +
+                (i === page ? ' aria-current="page"' : "") + ">" + i + "</a>";
+            }
+            if (page < nbPages) {
+              html += '<a href="#" class="page page-next" data-page="' + (page + 1) + '">Suivant →</a>';
+            }
+          }
+          elPagination.innerHTML = html;
+          elPagination.hidden = nbPages <= 1;
+        }
+
+        elPagination.addEventListener("click", function (e) {
+          var lien = e.target.closest("[data-page]");
+          if (!lien) return;
+          e.preventDefault();
+          page = Number(lien.getAttribute("data-page"));
+          afficher();
+          document.querySelector(".news-page").scrollIntoView({ behavior: "smooth" });
+        });
+
+        boutons.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var f = btn.getAttribute("data-filter");
-            var visible = 0;
-
-            buttons.forEach(function (b) {
-              b.classList.remove("is-active");
-            });
+            filtre = btn.getAttribute("data-filter");
+            page = 1;
+            boutons.forEach(function (b) { b.classList.remove("is-active"); });
             btn.classList.add("is-active");
-
-            cards.forEach(function (card) {
-              var show =
-                f === "all" || card.getAttribute("data-category") === f;
-              card.hidden = !show;
-              if (show) visible++;
-            });
-            empty.hidden = visible !== 0;
+            afficher();
           });
         });
+
+        afficher();
       })();
     </script>
   </body>
