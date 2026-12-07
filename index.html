@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <!-- ===== HEADER ===== -->
@@ -23,27 +24,27 @@
         />
       </a>
       <nav class="nav">
-        <a href="/index.html" class="active">Accueil</a>
+        <a href="index.html" class="active">Accueil</a>
         <li class="dropdown">
           <a href="./historique.html" class="dropbtn">Le club ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/historique.html">Historique</a></li>
-            <li><a href="/equipe.html">L'équipe</a></li>
+            <li><a href="historique.html">Historique</a></li>
+            <li><a href="equipe.html">L'équipe</a></li>
           </ul>
         </li>
         <li class="dropdown">
-          <a href="cr-reguliers.html" class="dropbtn">Creaneaux & Tarifs ▾</a>
+          <a href="cr-reguliers.html" class="dropbtn">Créneaux & Tarifs ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/cr-reguliers.html">Créneaux réguliers</a></li>
-            <li><a href="/cr-specifiques.html">Créneaux spécifiques</a></li>
-            <li><a href="/tarifs.html">Tarifs</a></li>
+            <li><a href="cr-reguliers.html">Créneaux réguliers</a></li>
+            <li><a href="cr-specifiques.html">Créneaux spécifiques</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
           </ul>
         </li>
         
-        <a href="/actualites.html">Actualités</a>
-        <a href="/sponsors.html">Sponsors</a>
-        <a href="/nousRejoindre.html">Nous rejoindre</a>
-        <a href="/contact.html">Contact</a>
+        <a href="actualites.html">Actualités</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="nousRejoindre.html">Nous rejoindre</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="socials">
         <a href="https://www.facebook.com/groups/1558583674450264/" target="_blank" aria-label="Facebook">f</a>
@@ -57,7 +58,7 @@
         <h1>AST BADMINTON</h1>
         <p class="hero-city">CHÂTEAUNEUF-EN-THYMERAIS</p>
         <p class="hero-script">Plus qu'un sport,<br />un esprit d'équipe !</p>
-        <a href="#" class="btn btn-primary">NOUS REJOINDRE &nbsp;→</a>
+        <a href="nousRejoindre.html" class="btn btn-primary">NOUS REJOINDRE &nbsp;→</a>
       </div>
     </section>
 
@@ -72,7 +73,7 @@
           passionnés, du débutant au compétiteur, dans un esprit de partage, de
           respect et de bonne humeur.
         </p>
-        <a href="#" class="btn btn-outline">EN SAVOIR PLUS &nbsp;→</a>
+        <a href="historique.html" class="btn btn-outline">EN SAVOIR PLUS &nbsp;→</a>
       </div>
 
       <figure class="club-photo">
@@ -128,7 +129,7 @@
 
   <p class="no-events" hidden>Aucun événement à venir pour le moment.</p>
 
-  <a href="#" class="events-link">Voir tout le calendrier →</a>
+  <a href="actualites.html" class="events-link">Voir tout le calendrier →</a>
 </aside>
     </section>
 
@@ -160,7 +161,7 @@
         Que vous soyez débutant, confirmé ou simplement curieux,<br />venez
         essayer le badminton avec nous !
       </p>
-      <a href="#" class="btn btn-white"
+      <a href="nousRejoindre.html" class="btn btn-white"
         >JE M'INSCRIS / JE FAIS UN ESSAI &nbsp;→</a
       >
     </section>
@@ -168,7 +169,7 @@
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
       <div class="container footer-grid">
-        <a href="#" class="logo logo-light">
+        <a href="index.html" class="logo logo-light">
           <span class="logo-text"
             ><strong>AST</strong><em>BADMINTON</em
             ><small>CHÂTEAUNEUF-EN-THYMERAIS</small></span
@@ -214,14 +215,24 @@
         conteneur.innerHTML = actualitesTriees()
           .slice(0, 4)
           .map(function (a) {
+            var resume = a.resume.indexOf("[À compléter]") === 0
+              ? "Détail à venir."
+              : a.resume;
+
             return (
               '<article class="card">' +
-                '<img src="' + a.image + '" alt="" />' +
-                '<div class="card-body">' +
-                  '<span class="tag">' + libelleCategorie(a.categorie) + "</span>" +
-                  "<h4>" + a.titre + "</h4>" +
-                  '<time datetime="' + a.date + '">' + formatDate(a.date) + "</time>" +
-                "</div>" +
+                '<details class="news-card-details">' +
+                  "<summary>" +
+                    '<img src="' + a.image + '" alt="" />' +
+                    '<span class="card-body">' +
+                      '<span class="tag">' + libelleCategorie(a.categorie) + "</span>" +
+                      '<strong class="news-card-title">' + a.titre + "</strong>" +
+                      '<time datetime="' + a.date + '">' + formatDate(a.date) + "</time>" +
+                      '<span class="news-detail-toggle">Voir le détail</span>' +
+                    "</span>" +
+                  "</summary>" +
+                  '<p class="card-text">' + resume + "</p>" +
+                "</details>" +
               "</article>"
             );
           })

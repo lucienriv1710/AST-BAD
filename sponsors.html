@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <!-- ===== HEADER ===== -->
@@ -23,27 +24,27 @@
         />
       </a>
       <nav class="nav" aria-label="Navigation principale">
-        <a href="/index.html">Accueil</a>
+        <a href="index.html">Accueil</a>
         <div class="dropdown">
           <a href="./historique.html" class="dropbtn">Le club ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/historique.html">Historique</a></li>
-            <li><a href="/equipe.html">L'équipe</a></li>
+            <li><a href="historique.html">Historique</a></li>
+            <li><a href="equipe.html">L'équipe</a></li>
           </ul>
         </div>
         <div class="dropdown">
-          <a href="cr-reguliers.html" class="dropbtn">Creaneaux & Tarifs ▾</a>
+          <a href="cr-reguliers.html" class="dropbtn">Créneaux & Tarifs ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/cr-reguliers.html">Créneaux réguliers</a></li>
-            <li><a href="/cr-specifiques.html">Créneaux spécifiques</a></li>
-            <li><a href="/tarifs.html">Tarifs</a></li>
+            <li><a href="cr-reguliers.html">Créneaux réguliers</a></li>
+            <li><a href="cr-specifiques.html">Créneaux spécifiques</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
           </ul>
         </div>
 
-        <a href="/actualites.html">Actualités</a>
-        <a href="/sponsors.html" class="active">Sponsors</a>
-        <a href="/nousRejoindre.html">Nous rejoindre</a>
-        <a href="/contact.html">Contact</a>
+        <a href="actualites.html">Actualités</a>
+        <a href="sponsors.html" class="active">Sponsors</a>
+        <a href="nousRejoindre.html">Nous rejoindre</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="socials">
         <a
@@ -57,8 +58,8 @@
 
     <section class="page-hero">
       <div class="container">
-        <p class="breadcrumb"><a href="index.html">Accueil</a> › Sponsors</p>
-        <h1>NOS SPONSORS</h1>
+        <p class="breadcrumb"><a href="index.html">Accueil</a> › Sponsors/Partenaires</p>
+        <h1>SPONSORS / PARTENAIRES</h1>
         <p class="page-hero-script">
           Merci à celles et ceux qui soutiennent le club
         </p>
@@ -72,15 +73,59 @@
           Ils nous accompagnent
         </h2>
         <p class="section-intro">
-          Découvrez les partenaires qui contribuent à la vie de l'AST Badminton.
+          Merci à nos sponsors principaux et à tous nos partenaires qui contribuent à la vie de l'AST Badminton.
         </p>
 
+        <h3 class="sponsor-group-title">Sponsors principaux</h3>
+        <div class="sponsor-grid">
+          <article class="sponsor-card">
+            <a
+              class="sponsor-link"
+              href="https://www.efficity.com/vcier/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Découvrir le site de Valentin Cier, Efficity"
+            >
+              <img
+                class="sponsor-logo"
+                src="./images/sponsors/efficity.png"
+                alt="Logo Efficity"
+              />
+              <h3>Valentin Cier - Efficity</h3>
+              <span class="sponsor-visit"
+                >Visiter le site <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </article>
+          <article class="sponsor-card">
+            <a
+              class="sponsor-link"
+              href="https://www.lecollectifdeslunetiers.fr/opticien/france/eure-et-loir/opticien-chateauneuf-en-thymerais/chateauneuf-thym"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Découvrir le site du Collectif des Lunetiers"
+            >
+              <img
+                class="sponsor-logo"
+                src="./images/sponsors/lunetiers.png"
+                alt="Logo du Collectif des Lunetiers"
+              />
+              <h3>Le Collectif des Lunetiers</h3>
+              <span class="sponsor-visit"
+                >Visiter le site <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </article>
+        </div>
+
+        <h3 class="sponsor-group-title">Partenaires</h3>
         <div class="sponsor-grid">
           <article class="sponsor-card">
             <a
               class="sponsor-link"
               href="https://royalsandwich.fr"
               target="_blank"
+              rel="noopener noreferrer"
               aria-label="Découvrir le site de Royal Sandwich"
             >
               <img
@@ -99,12 +144,13 @@
               class="sponsor-link"
               href="https://www.facebook.com/p/Boulangerie-Pâtisserie-Letourneau-61589902520126/"
               target="_blank"
-              aria-label="Découvrir le site de Royal Sandwich"
+              rel="noopener noreferrer"
+              aria-label="Découvrir la page de la Boulangerie Létourneau"
             >
               <img
                 class="sponsor-logo"
                 src="./images/sponsors/boulangerie.jpeg"
-                alt="Logo de Royal Sandwich"
+                alt="Logo de la Boulangerie Létourneau"
               />
               <h3>Boulangerie Létourneau</h3>
               <span class="sponsor-visit"
@@ -117,12 +163,13 @@
               class="sponsor-link"
               href="https://www.chateauneuf-en-thymerais.fr"
               target="_blank"
-              aria-label="Découvrir le site de Royal Sandwich"
+              rel="noopener noreferrer"
+              aria-label="Découvrir le site de la mairie de Châteauneuf-en-Thymerais"
             >
               <img
                 class="sponsor-logo"
                 src="./images/sponsors/mairie-Chato.jpeg"
-                alt="Logo de Royal Sandwich"
+                alt="Logo de la mairie de Châteauneuf-en-Thymerais"
               />
               <h3>Mairie Chateauneuf en Thymerais</h3>
               <span class="sponsor-visit"
@@ -135,12 +182,13 @@
               class="sponsor-link"
               href="https://www.ffbad.org"
               target="_blank"
-              aria-label="Découvrir le site de Royal Sandwich"
+              rel="noopener noreferrer"
+              aria-label="Découvrir le site de la FFBaD"
             >
               <img
                 class="sponsor-logo"
                 src="./images/sponsors/FFBAD.png"
-                alt="Logo de Royal Sandwich"
+                alt="Logo de la FFBaD"
               />
               <h3>FFBAD</h3>
               <span class="sponsor-visit"
@@ -149,42 +197,18 @@
             </a>
           </article>
           <article class="sponsor-card">
-            <a
-              class="sponsor-link"
-              href="https://www.efficity.com/vcier/"
-              target="_blank"
-              aria-label="Découvrir le site de Efficity"
-            >
+            <div class="sponsor-link">
               <img
                 class="sponsor-logo"
-                src="./images/sponsors/efficity.png"
-                alt="Logo de Efficity"
+                src="./images/sponsors/comite28.png"
+                alt="Logo du Comité 28 de Badminton"
               />
-              <h3>Valentin Cier Efficity</h3>
-              <span class="sponsor-visit"
-                >Visiter le site <span aria-hidden="true">→</span></span
-              >
-            </a>
+              <h3>Comité 28 de Badminton</h3>
+              <a class="sponsor-visit" href="https://badminton28.fr" target="_blank" rel="noopener noreferrer" aria-label="Découvrir le site du Comité 28 de Badminton">
+                Visiter le site <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </article>
-          <article class="sponsor-card">
-            <a
-              class="sponsor-link"
-              href="https://www.lecollectifdeslunetiers.fr/opticien/france/eure-et-loir/opticien-chateauneuf-en-thymerais/chateauneuf-thym"
-              target="_blank"
-              aria-label="Découvrir le site de le collectif des lunetiers"
-            >
-              <img
-                class="sponsor-logo"
-                src="./images/sponsors/lunetiers.png"
-                alt="Logo de Le collectif des lunetiers"
-              />
-              <h3>Le collectif des lunetiers</h3>
-              <span class="sponsor-visit"
-                >Visiter le site <span aria-hidden="true">→</span></span
-              >
-            </a>
-          </article>
-          
         </div>
       </section>
     </main>

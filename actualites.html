@@ -11,11 +11,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <!-- ===== HEADER ===== -->
     <header class="header">
-      <a href="#" class="logo">
+      <a href="index.html" class="logo">
         <img
           class="logo-img"
           src="images/logo_ast.png"
@@ -23,26 +24,26 @@
         />
       </a>
       <nav class="nav">
-        <a href="/index.html">Accueil</a>
+        <a href="index.html">Accueil</a>
         <li class="dropdown">
           <a href="./historique.html" class="dropbtn">Le club ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/historique.html">Historique</a></li>
-            <li><a href="/equipe.html">L'équipe</a></li>
+            <li><a href="historique.html">Historique</a></li>
+            <li><a href="equipe.html">L'équipe</a></li>
           </ul>
         </li>
         <li class="dropdown">
-          <a href="cr-reguliers.html" class="dropbtn">Creaneaux & Tarifs ▾</a>
+          <a href="cr-reguliers.html" class="dropbtn">Créneaux & Tarifs ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/cr-reguliers.html">Créneaux réguliers</a></li>
-            <li><a href="/cr-specifiques.html">Créneaux spécifiques</a></li>
-            <li><a href="/tarifs.html">Tarifs</a></li>
+            <li><a href="cr-reguliers.html">Créneaux réguliers</a></li>
+            <li><a href="cr-specifiques.html">Créneaux spécifiques</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
           </ul>
         </li>
-        <a href="/actualites.html" class="active">Actualités</a>
-        <a href="/sponsors.html">Sponsors</a>
-        <a href="/nousRejoindre.html">Nous rejoindre</a>
-        <a href="/contact.html">Contact</a>
+        <a href="actualites.html" class="active">Actualités</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="nousRejoindre.html">Nous rejoindre</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="socials">
         <a href="https://www.facebook.com/groups/1558583674450264/" target="_blank" aria-label="Facebook">f</a>
@@ -194,15 +195,24 @@
 
           elListe.innerHTML = visibles
             .map(function (a) {
+              var resume = a.resume.indexOf("[À compléter]") === 0
+                ? "Détail à venir."
+                : a.resume;
+
               return (
                 '<article class="card" data-category="' + a.categorie + '">' +
-                  '<img src="' + a.image + '" alt="" />' +
-                  '<div class="card-body">' +
-                    '<span class="tag">' + libelleCategorie(a.categorie) + "</span>" +
-                    "<h4>" + a.titre + "</h4>" +
-                    '<p class="card-text">' + a.resume + "</p>" +
-                    '<time datetime="' + a.date + '">' + formatDate(a.date) + "</time>" +
-                  "</div>" +
+                  '<details class="news-card-details">' +
+                    "<summary>" +
+                      '<img src="' + a.image + '" alt="" />' +
+                      '<span class="card-body">' +
+                        '<span class="tag">' + libelleCategorie(a.categorie) + "</span>" +
+                        '<strong class="news-card-title">' + a.titre + "</strong>" +
+                        '<time datetime="' + a.date + '">' + formatDate(a.date) + "</time>" +
+                        '<span class="news-detail-toggle">Voir le détail</span>' +
+                      "</span>" +
+                    "</summary>" +
+                    '<p class="card-text">' + resume + "</p>" +
+                  "</details>" +
                 "</article>"
               );
             })

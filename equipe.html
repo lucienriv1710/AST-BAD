@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <!-- ===== HEADER ===== -->
@@ -23,27 +24,27 @@
         />
       </a>
       <nav class="nav">
-        <a href="/index.html">Accueil</a>
+        <a href="index.html">Accueil</a>
         <li class="dropdown">
           <a href="./historique.html" class="dropbtn">Le club ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/historique.html">Historique</a></li>
-            <li><a href="/equipe.html" class="active">L'équipe</a></li>
+            <li><a href="historique.html">Historique</a></li>
+            <li><a href="equipe.html" class="active">L'équipe</a></li>
           </ul>
         </li>
         <li class="dropdown">
-          <a href="cr-reguliers.html" class="dropbtn">Creaneaux & Tarifs ▾</a>
+          <a href="cr-reguliers.html" class="dropbtn">Créneaux & Tarifs ▾</a>
           <ul class="dropdown-content">
-            <li><a href="/cr-reguliers.html">Créneaux réguliers</a></li>
-            <li><a href="/cr-specifiques.html">Créneaux spécifiques</a></li>
-            <li><a href="/tarifs.html">Tarifs</a></li>
+            <li><a href="cr-reguliers.html">Créneaux réguliers</a></li>
+            <li><a href="cr-specifiques.html">Créneaux spécifiques</a></li>
+            <li><a href="tarifs.html">Tarifs</a></li>
           </ul>
         </li>
         
-        <a href="/actualites.html">Actualités</a>
-        <a href="/sponsors.html">Sponsors</a>
-        <a href="/nousRejoindre.html">Nous rejoindre</a>
-        <a href="/contact.html">Contact</a>
+        <a href="actualites.html">Actualités</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="nousRejoindre.html">Nous rejoindre</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="socials">
         <a href="https://www.facebook.com/groups/1558583674450264/" target="_blank" aria-label="Facebook">f</a>
@@ -76,13 +77,15 @@
           <div class="member-body">
             <h4>Nicolas Vadeau</h4>
             <span class="tag">PRÉSIDENT</span>
+            <p class="member-phone"><a href="tel:0686145697">06 86 14 56 97</a></p>
           </div>
         </article>
         <article class="member">
           <img src="images/bureau/philippe.jpeg" alt="Photo de Philippe Azoula" />
           <div class="member-body">
             <h4>Philippe Azoula</h4>
-            <span class="tag">VICE-PRÉSIDENT(E)</span>
+            <span class="tag">VICE-PRÉSIDENT</span>
+            <p class="member-phone"><a href="tel:0680166796">06 80 16 79 96</a></p>
           </div>
         </article>
         <article class="member">
@@ -90,20 +93,23 @@
           <div class="member-body">
             <h4>Angélina Ravenel</h4>
             <span class="tag">TRÉSORIÈRE</span>
+            <p class="member-phone"><a href="tel:0664628832">06 64 62 88 32</a></p>
           </div>
         </article>
         <article class="member">
-          <img src="images/bureau/cedric.png" alt="Photo de Cédric varlet" />
+          <img src="images/bureau/cedric.png" alt="Photo de Cédric Varlet" />
           <div class="member-body">
-            <h4>Cédric varlet</h4>
+            <h4>Cédric Varlet</h4>
             <span class="tag">TRÉSORIER ADJOINT</span>
+            <p class="member-phone"><a href="tel:0776912885">07 76 91 28 85</a></p>
           </div>
         </article>
         <article class="member">
-          <img src="images/bureau/sophie.jpeg" alt="Photo de Sophie Pelops" />
+          <div class="member-photo-placeholder" role="img" aria-label="Photo de Sophie Pelops non disponible">SP</div>
           <div class="member-body">
             <h4>Sophie Pelops</h4>
             <span class="tag">SECRÉTAIRE</span>
+            <p class="member-phone"><a href="tel:0684946816">06 84 94 68 16</a></p>
           </div>
         </article>
         <article class="member">
@@ -111,6 +117,7 @@
           <div class="member-body">
             <h4>Sandra GOGUEL</h4>
             <span class="tag">SECRÉTAIRE ADJOINTE</span>
+            <p class="member-phone"><a href="tel:0622224806">06 22 22 48 06</a></p>
           </div>
         </article>
         <article class="member">
@@ -120,6 +127,7 @@
           <div class="member-body">
             <h4>Nathalie Breton</h4>
             <span class="tag">Elus / Dirigeants</span>
+            <p class="member-phone"><a href="tel:0618205284">06 18 20 52 84</a></p>
           </div>
         </article>
         <article class="member">
@@ -127,13 +135,15 @@
           <div class="member-body">
             <h4>Julien Ravin</h4>
             <span class="tag">Educateur</span>
+            <p class="member-phone"><a href="tel:0680749732">06 80 74 97 32</a></p>
           </div>
         </article>
         <article class="member">
-          <img src="images/bureau/sophie.jpeg" alt="Photo de Sophie Pelops" />
+          <div class="member-photo-placeholder" role="img" aria-label="Photo de Sophie Pelops non disponible">SP</div>
           <div class="member-body">
             <h4>Sophie Pelops</h4>
             <span class="tag">Gest. Tournois</span>
+            <p class="member-phone"><a href="tel:0684946816">06 84 94 68 16</a></p>
           </div>
         </article>
         <article class="member">
@@ -141,8 +151,37 @@
           <div class="member-body">
             <h4>Nicolas Vadeau</h4>
             <span class="tag">Resp. Compétitions</span>
+            <p class="member-phone"><a href="tel:0686145697">06 86 14 56 97</a></p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ===== ÉQUIPES D'INTERCLUBS ===== -->
+    <section class="team team-alt">
+      <div class="container">
+        <h2 class="section-title">LES ÉQUIPES D'INTERCLUBS <i class="line"></i></h2>
+        <p class="team-intro">
+          Découvrez les équipes de l'AST Badminton engagées en interclubs.
+        </p>
+        <div class="team-grid">
+          <article class="member">
+            <img src="images/astbad1.jpeg" alt="Photo de l'équipe d'interclubs 1" />
+            <div class="member-body"><h4>Équipe d'interclubs 1</h4></div>
+          </article>
+          <article class="member">
+            <img src="images/astbad2.jpeg" alt="Photo de l'équipe d'interclubs 2" />
+            <div class="member-body"><h4>Équipe d'interclubs 2</h4></div>
+          </article>
+          <article class="member">
+            <img src="images/astbad3.jpeg" alt="Photo de l'équipe d'interclubs 3" />
+            <div class="member-body"><h4>Équipe d'interclubs 3</h4></div>
+          </article>
+          <article class="member">
+            <img src="images/astbad4.jpeg" alt="Photo de l'équipe d'interclubs 4" />
+            <div class="member-body"><h4>Équipe d'interclubs 4</h4></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -154,11 +193,11 @@
 
         <div class="team-grid">
           <article class="member">
-            <img src="images/bureau/cedric.png" alt="Photo de Cedric Varlet" />
+            <img src="images/bureau/cedric.png" alt="Photo de Cédric Varlet" />
             <div class="member-body">
-              <h4>Cédric Verlet</h4>
+              <h4>Cédric Varlet</h4>
               <span class="tag">ENTRAÎNEUR</span>
-              <p>Entraineur des Jeunes et Adultes LOIRIRS/DÉBUTANTS</p>
+              <p>Entraîneur des jeunes et adultes loisirs/débutants</p>
             </div>
           </article>
           <article class="member">
@@ -166,7 +205,7 @@
             <div class="member-body">
               <h4>Julien Ravin</h4>
               <span class="tag">EB1 entraineur bénévole</span>
-              <p>Entraineur des Jeunes et Adultes LOISIRS/DÉBUTANTS</p>
+              <p>Entraîneur des jeunes et adultes loisirs/débutants</p>
             </div>
           </article>
         </div>

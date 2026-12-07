@@ -26,7 +26,7 @@ const actualites = [
     date: "2026-12-05",
     categorie: "vie-du-club",
     image: "images/telethon.jpeg",
-    resume: "Retrouvez ci dessus l'affiche officiel du téléthon de Chateauneuf en thymerais."
+    resume: "Retrouvez ci-dessus l'affiche officielle du Téléthon de Châteauneuf-en-Thymerais."
   },
   {
     titre: "LES NOUVELLES RÈGLES",
@@ -40,49 +40,49 @@ const actualites = [
     titre: "Rentrée 2026-2027 : les créneaux sont en ligne !",
     date: "2026-08-28",
     categorie: "vie-du-club",
-    image: "images/news1.jpg",
+    image: "images/photo-groupe.jpeg",
     resume: "[À compléter] Retrouvez tous les créneaux de la nouvelle saison."
   },
   {
     titre: "Résultats du tournoi de Châteauneuf-en-Thymerais",
     date: "2026-06-15",
     categorie: "competition",
-    image: "images/news2.jpg",
+    image: "images/photo-groupe.jpeg",
     resume: "[À compléter] Les résultats de notre tournoi."
   },
   {
     titre: "Retour sur notre soirée interne",
     date: "2026-06-10",
     categorie: "vie-du-club",
-    image: "images/news3.jpg",
+    image: "images/photo-groupe.jpeg",
     resume: "[À compléter] Une soirée conviviale, des matchs en doubles et beaucoup de bonne humeur."
   },
   {
     titre: "Tournoi de double le 12 octobre 2026",
     date: "2026-06-02",
     categorie: "tournoi",
-    image: "images/news4.jpg",
+    image: "images/photo-groupe.jpeg",
     resume: "[À compléter] Inscriptions ouvertes, tableaux et informations pratiques."
   },
   {
     titre: "L'école de badminton ouvre ses inscriptions",
     date: "2026-05-20",
     categorie: "vie-du-club",
-    image: "images/news5.jpg",
+    image: "images/photo-groupe.jpeg",
     resume: "[À compléter] Les enfants de 6 à 12 ans peuvent rejoindre les séances du mercredi."
   },
   {
     titre: "Bilan de la saison d'interclubs",
     date: "2026-05-05",
     categorie: "competition",
-    image: "images/news6.jpg",
+    image: "images/astbad1.jpeg",
     resume: "[À compléter] Les résultats de nos équipes engagées dans le championnat départemental."
   },
   {
     titre: "Assemblée générale du club",
     date: "2026-04-18",
     categorie: "vie-du-club",
-    image: "images/news7.jpg",
+    image: "images/photo-groupe.jpeg",
     resume: "[À compléter] Compte rendu de l'assemblée et présentation du nouveau bureau."
   }
 ];
